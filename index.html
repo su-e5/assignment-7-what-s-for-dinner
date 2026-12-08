@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>What's For Dinner</title>
+</head>
+<body>
+
+   
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <span class="brand-icon">
+                   <i class="fa-solid fa-utensils"></i>
+                </span>
+
+                <div>
+                    <h5 class="mb-0">What's For Dinner</h5>
+                    <small>Your daily meal inspiration</small>
+                </div>
+            </a>
+
+            <div class="nav-icons">
+               <i class="fa-solid fa-bookmark"></i>
+               <i class="fa-solid fa-clock-rotate-left"></i>
+                <i class="fa-solid fa-gear"></i>
+                <a href="#"><img src="/images/avatar-4.jpg" alt=""></a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    
+    <main class="container main-container">
+
+        <div class="recipe-card">
+
+            <div class="row g-0">
+
+               
+                <div class="col-lg-5">
+
+                    <div class="recipe-image-section">
+
+                        <span class="rating">
+                           <i class="fa-solid fa-star"></i>
+                            <span id="rating">4.7</span>
+                            <small>(<span id="reviews">389</span> reviews)</small>
+                        </span>
+
+                        <img id="meal-image" src="/images/photo-1565557623262-b51c2513a641.avif" alt="Meal Image">
+
+                        <!-- Time Information -->
+                        <div class="meal-info">
+
+                            <div>
+                                <i class="fa-solid fa-clock"></i>
+                                <small>Prep Time</small>
+                                <strong id="prep-time">20 min</strong>
+                            </div>
+
+                            <div>
+                               <i class="fa-solid fa-fire-burner"></i>
+                                <small>Cook Time</small>
+                                <strong id="cook-time">30 min</strong>
+                            </div>
+
+                            <div>
+                              <i class="fa-solid fa-users"></i>
+                                <small>Servings</small>
+                                <strong id="servings">4 people</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+               
+                <div class="col-lg-7">
+
+                    <div class="recipe-details">
+
+                        
+                        <div class="d-flex justify-content-between align-items-start">
+
+                            <div>
+                                <div class="badges mb-2">
+                                    <span id="difficulty" class="difficulty-badge">
+                                        Intermediate
+                                    </span>
+
+                                    <span id="category" class="category-badge">
+                                        Asian
+                                    </span>
+                                </div>
+
+                                <h2 id="meal-name">Chicken Tikka Masala</h2>
+
+                                <p id="description">
+                                    Rich and creamy Indian curry with tender chicken pieces
+                                </p>
+                            </div>
+
+                            <div class="recipe-actions">
+                                <button class="action-btn" title="Save recipe">
+                                  <i class="fa-solid fa-bookmark"></i>
+                                </button>
+
+                                <button class="action-btn" title="Share recipe"
+                                    onclick="shareRecipe()">
+                                 <i class="fa-solid fa-share-nodes"></i>
+                                </button>
+                            </div>
+
+                        </div>
+
+
+                      
+                        <div id="time-warning" class="time-warning">
+                           <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            <div>
+                                <strong>Extended Preparation Time</strong>
+                                <small>This recipe requires more than 45 minutes to prepare.
+                                    Plan accordingly!</small>
+                            </div>
+                        </div>
+
+
+                      
+                        <ul class="nav nav-tabs recipe-tabs" role="tablist">
+
+                            <li class="nav-item">
+                                <button class="nav-link active"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#ingredients"
+                                    type="button">
+                                   <i class="fa-solid fa-list-check"></i>
+                                    Ingredients
+                                </button>
+                            </li>
+
+                            <li class="nav-item">
+                                <button class="nav-link"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#instructions"
+                                    type="button">
+                                   <i class="fa-solid fa-book-open"></i>
+                                    Instructions
+                                </button>
+                            </li>
+
+                            <li class="nav-item">
+                                <button class="nav-link"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#nutrition"
+                                    type="button">
+                                   <i class="fa-solid fa-chart-pie"></i>
+                                    Nutrition
+                                </button>
+                            </li>
+
+                            <li class="nav-item">
+                                <button class="nav-link"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#tips"
+                                    type="button">
+                                  <i class="fa-solid fa-lightbulb"></i>
+                                    Chef's Tips
+                                </button>
+                            </li>
+
+                        </ul>
+
+
+                      
+                        <div class="tab-content">
+
+                            <div class="tab-pane fade show active" id="ingredients">
+                                <div id="ingredients-list" class="ingredients-box"></div>
+                            </div>
+
+                            <div class="tab-pane fade" id="instructions">
+                                <div id="instructions-list" class="instructions-box"></div>
+                            </div>
+
+                            <div class="tab-pane fade" id="nutrition">
+                                <div id="nutrition-list" class="nutrition-box"></div>
+                            </div>
+
+                            <div class="tab-pane fade" id="tips">
+                                <div id="tips-list" class="tips-box"></div>
+                            </div>
+
+                        </div>
+
+
+                     
+                        <div class="button-section">
+
+                            <button class="another-btn" id="another-btn">
+                                <i class="bi bi-arrow-repeat"></i>
+                                Try Another Recipe
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
